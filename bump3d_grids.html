@@ -107,25 +107,59 @@ GRIDS</strong>
 <a href="Bump3d/Grids/make3d_bump.f90">Fortran90 program</a>
 is provided to translate the 2-D grid to the 3-D version.
 
-<!--<p>Download the 2-D version of the grids in PLOT3D format here:-->
 <p>Download all grids in one zip file above. The 2-D version of the grids in PLOT3D format are:
 <ul>
-<!--<li><a href="https://github.com/TMBWG/turbmodels/blob/main/Bump/Grids/bump_1levelsdown_705x321.p2dfmt.gz">
-        (2-D) 705 x 321 (gzipped) </a> (2 MB)
-<li><a href="https://github.com/TMBWG/turbmodels/blob/main/Bump/Grids/bump_2levelsdown_353x161.p2dfmt.gz">
-        (2-D) 353 x 161 (gzipped) </a> (&lt; 1 MB)
-<li><a href="Bump/Grids/bump_3levelsdown_177x81.p2dfmt">
-        (2-D) 177 x 81 </a> (&lt; 1 MB)
-<li><a href="Bump/Grids/bump_4levelsdown_89x41.p2dfmt">
-        (2-D) 89 x 41 </a> (&lt; 1 MB)
-<li><a href="Bump3d/Grids/bump_5levelsdown_45x21.p2dfmt">
-        (2-D) 45 x 21 </a> (&lt; 1 MB)-->
 <li><b>bump_1levelsdown_705x321.p2dfmt.gz</b>: (2-D) 705 x 321</a>
 <li><b>bump_2levelsdown_353x161.p2dfmt.gz</b>: (2-D) 353 x 161</a>
 <li><b>bump_3levelsdown_177x81.p2dfmt</b>: (2-D) 177 x 81</a>
 <li><b>bump_4levelsdown_89x41.p2dfmt</b>: (2-D) 89 x 41</a>
 <li><b>bump_5levelsdown_45x21.p2dfmt</b>: (2-D) 45 x 21</a>
 </ul>
+
+<br>
+
+<p>
+The 2D versions of the PLOT3D files are identical to the coarser
+files from the <a href="bump.html">2D Bump-in-channel Verification Case</a>.
+However, because 3D grids are larger than 2D grids due to spanwise points,
+the finest grid level on the 3D bump corresponds to "1-level-down" on the
+2D bump. A mapping between the two sets of files is shown in the following
+table:
+</p>
+<table border="1" cellpadding="2" cellspacing="2">
+  <tbody>
+    <tr>
+      <td><strong>Grid level</strong></td>
+      <td><strong>Grid for 2D Bump-in-channel</strong></td>
+      <td><strong>Input 2D Grid for 3D Bump-in-channel</strong></td>
+    </tr>
+    <tr>
+      <td>Extra Fine</td>
+      <td>bump_0levelsdown_1409x641.p2dfmt</td>
+      <td>bump_1levelsdown_705x321.p2dfmt</td>
+    </tr>
+    <tr>
+      <td>Fine</td>
+      <td>bump_1levelsdown_705x321.p2dfmt</td>
+      <td>bump_2levelsdown_353x161.p2dfmt</td>
+    </tr>
+    <tr>
+      <td>Medium</td>
+      <td>bump_2levelsdown_353x161.p2dfmt</td>
+      <td>bump_3levelsdown_177x81.p2dfmt</td>
+    </tr>
+    <tr>
+      <td>Coarse</td>
+      <td>bump_3levelsdown_177x81.p2dfmt</td>
+      <td>bump_4levelsdown_89x41.p2dfmt</td>
+    </tr>
+    <tr>
+      <td>Extra Coarse</td>
+      <td>bump_4levelsdown_89x41.p2dfmt</td>
+      <td>bump_5levelsdown_45x21.p2dfmt</td>
+    </tr>
+  </tbody>
+</table>
 
 <p>If desired, example Neutral Map Files 
 associated with 3-D version of the grids after conversion

@@ -199,12 +199,15 @@ $$\tilde y^+ = \frac{1}{\kappa}\frac{k/\omega}{\nu}$$
 
 <p>The \(F_{NW} \) function is defined as:</p>
 $$F_{NW} = \begin{cases}
-1 &\text{ if }CD &gt; 0,\\
-[C_{NW} - (C_{c1} + C_{c2}C_{NW})f_D]F_{Lim} &\text{else}
+1, &\text{ if }CD &gt; 0,\\
+[C_{NW} - (C_{c1} + C_{c2}C_{NW})f_D]F_{Lim}, &\text{else}
 \end{cases}$$
 <p>where the \(F_{Lim} \) function is defined as:</p>
-$$ F_{Lim} = \frac{D_\omega}{\max(D_\omega, 2CD)}$$
+$$ F_{Lim} = \frac{D_\omega}{\max(D_\omega, 2|CD|)}$$
 $$ D_\omega = C_{\omega 2} F_{MIX} \rho \omega^2 $$
+<p>
+While not in the original 2025 publication, the authors later clarified that \(|CD|\) should be used instead of the negative value of \(CD\).
+</p>
 
 <p>The \(F_{MIX} \) function is defined as:</p>
 $$ F_{MIX} = F_{SEP} + [C_{MIX} + 0.13 C_{JET}(F_{JET} - 1)](1 - F_{Blend})$$
@@ -228,7 +231,9 @@ $$
 $$
 C_{\omega1} = \frac{1}{C_\mu}\left(C_{\omega 2} - \frac{\kappa^2 C_\mu^{1/2}}{\sigma_\omega}\right)
 $$
+<p>
 The other non-tunable coefficients are prescribed as:
+</p>
 $$
 \begin{aligned}
 C_\mu &= 0.09 

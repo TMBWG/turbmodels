@@ -112,21 +112,21 @@ $$
 \tau_{ij} = 2 \mu_t \left( S_{ij} - \frac{1}{3} \frac{\partial u_k}{\partial x_k} \delta_{ij}\right) - \frac{2}{3} \rho k \delta_{ij}
 $$
 <p>
-Menter and Matyushenko recommend a simplified constitutive relationship for compressible flows:
-</p>
-$$
-\tau_{ij} = 2 \mu_t \left( S_{ij} - \frac{1}{3} \frac{\partial u_k}{\partial x_k} \delta_{ij}\right)
-$$
-<p>
-And the following version is suggested for incompressible flows:
+Menter and Matyushenko used a simplified constitutive relationship in the basic equations for the GEKO model:
 </p>
 $$
 \tau_{ij} = 2 \mu_t S_{ij}
 $$
 <p>
-The term \( 1/3 \partial u_k / \partial x_k \delta_{ij} \) should be zero for incompressible flows, and is omitted.
-The standard version of GEKO omits the isotropic portion, \(2/3 \rho k \delta_{ij}\), for both compressible and incompressible flows.
+The term \( -2/3 \mu_t \partial u_k / \partial x_k \delta_{ij} \) should be zero for incompressible flows, and is omitted.
+The \(2/3 \rho k \delta_{ij}\) term is presumed to be absorbed into the pressure gradient term.
 </p>
+<p>
+An alternative form with the divergence term included was listed as an option:
+</p>
+$$
+\tau_{ij} = 2 \mu_t \left( S_{ij} - \frac{1}{3} \frac{\partial u_k}{\partial x_k} \delta_{ij}\right)
+$$
 
 <p>Unless otherwise stated, for compressible flow with heat transfer this model is implemented as described on the page
 <a href="https://tmbwg.github.io/turbmodels/implementrans.html">Implementing Turbulence Models into the Compressible RANS Equations</a>, with perfect gas
@@ -143,7 +143,7 @@ $$
 \frac{\partial (\rho \omega)}{\partial t} +
 \frac{\partial (\rho u_j \omega)}{\partial x_j} &=
 C_{\omega 1}P_\omega - C_{\omega2} F_\mathrm{MIX}\rho \omega^2 + F_\mathrm{NW} CD +
-\frac{\partial}{\partial x_j}\left[ \left(\mu + \frac{\tilde \mu_t}{\sigma_k}\right)\frac{\partial \omega}{\partial x_j}\right] \\
+\frac{\partial}{\partial x_j}\left[ \left(\mu + \frac{\tilde \mu_t}{\sigma_\omega}\right)\frac{\partial \omega}{\partial x_j}\right] \\
 \end{aligned}
 $$
 <p>where:</p>
@@ -194,7 +194,7 @@ $$
 $$ F_{SEP} = 1 + f_D \psi$$
 $$ \psi = C_\psi (C_{SEP} - 1)F_{Blend}$$
 $$f_D = \frac{1}{1 + (\tilde y^+ / A^+)^2}$$
-$$C_\psi = 0.2454 C_{sep}^{-0.803}$$
+$$C_\psi = 0.2454 C_{SEP}^{-0.803}$$
 $$\tilde y^+ = \frac{1}{\kappa}\frac{k/\omega}{\nu}$$
 
 <p>The \(F_{NW} \) function is defined as:</p>
@@ -213,7 +213,7 @@ $$ F_{MIX} = F_{SEP} + [C_{MIX} + 0.13 C_{JET}(F_{JET} - 1)](1 - F_{Blend})$$
 $$x_{jet} = 4\left(\frac{Soo - 0.9}{0.15}-\frac{1}{2}\right)$$
 $$ Soo = \frac{\min(S,\Omega,\omega)}{0.3\omega}$$
 $$ F_{JET} = 1/2(1 + \tanh(x_{jet}))$$
-where \(\Omega = \sqrt{2 \Omega_{ij} \Omega_{ij}}\) is the voriticity magnitude and \(\Omega_{ij}\) is the rate-of-rotation tensor:
+where \(\Omega = \sqrt{2 \Omega_{ij} \Omega_{ij}}\) is the vorticity magnitude and \(\Omega_{ij}\) is the rate-of-rotation tensor:
 $$
 \Omega_{ij} = \frac{1}{2}\left(\frac{\partial u_i}{\partial x_j} - \frac{\partial u_j}{\partial x_i}\right)
 $$
@@ -244,7 +244,7 @@ $$
 $$
 \begin{aligned}
 C_{PK} &= 10 \\
-C_R &= 1 / \sqrt{3} \approx 0.557 \\
+C_R &= 1 / \sqrt{3} \approx 0.577 \\
 \kappa &= 0.41 \\
 A^+ &= 15
 \end{aligned}
@@ -295,7 +295,7 @@ There is extensive discussion in the original reference on the purpose and the p
 Menter and Matyushenko prescribe a naming convention to facilitate sharing of results. 
 The model name should be followed by the constants \((C_{SEP}, C_{NW}, C_{MIX}, C_{JET})\).
 Under this convention, the standard model is then GEKO (1.75, 0.5, 0.0, 1.0).
-The "exact" \(k\)\(\varepsilon\) model would be GEKO (1.0, 1.0, 0.0, 0.0).
+The "exact" \(k\)-\(\varepsilon\) model would be GEKO (1.0, 1.0, 0.0, 0.0).
 Since many applications only change the \(C_{SEP}\) coefficient, a simplified notation can be used with GEKO-(\(C_{SEP}\)), where \(C_{SEP}\) is the specified value.
 For example, the standard model would be GEKO-1.75 while a model with \(C_{SEP} = 1\) and all other constants untouched would be GEKO-1.0.
 </p>
